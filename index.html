@@ -7,66 +7,103 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0f172a;--surface:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--text:#f1f5f9;--muted:#94a3b8;--accent:#818cf8;--accent2:#a78bfa;--green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;--pink:#f472b6;--perf:#f97316;--blog:#38bdf8;--afil:#c084fc;--nurt:#2dd4bf}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;width:100vw}
+:root{
+--bg:#ffffff;
+--bg-alt:#f5f5f8;
+--surface:#ffffff;
+--border:#e8e8ef;
+--text:#1a1a2e;
+--text-secondary:#6b6b80;
+--blue:#2C2CFF;
+--blue-light:rgba(44,44,255,.08);
+--blue-mid:rgba(44,44,255,.15);
+--green:#00a650;
+--green-light:rgba(0,166,80,.08);
+--amber:#f5a623;
+--amber-light:rgba(245,166,35,.08);
+--red:#e63946;
+--red-light:rgba(230,57,70,.08);
+--purple:#7b61ff;
+--purple-light:rgba(123,97,255,.08);
+--pink:#e040a0;
+--pink-light:rgba(224,64,160,.08);
+--teal:#00b8a9;
+--teal-light:rgba(0,184,169,.08);
+--orange:#ff6b35;
+--orange-light:rgba(255,107,53,.08);
+--shadow:0 2px 12px rgba(26,26,46,.06);
+--shadow-md:0 4px 24px rgba(26,26,46,.08);
+--radius:14px;
+--radius-sm:10px;
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;width:100vw}
 .deck{position:relative;height:100vh;width:100vw}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:3.5rem 5rem;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:3rem 5rem;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto;background:var(--bg)}
 .slide.active{opacity:1;pointer-events:auto}
-.slide-num{position:absolute;top:2rem;right:3rem;font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:.1em}
-.badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;padding:.3rem .6rem;border:1px solid rgba(129,140,248,.3);border-radius:4px}
-h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:.75rem}
-h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;line-height:1.2;margin-bottom:.6rem}
-h3{font-size:1rem;font-weight:700;margin-bottom:.4rem}
-p,.desc{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:.6rem}
-.highlight{color:var(--accent)}
-.highlight-green{color:var(--green)}
-.highlight-amber{color:var(--amber)}
-.highlight-red{color:var(--red)}
-.highlight-blue{color:var(--blue)}
-.highlight-pink{color:var(--pink)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-top:1rem}
-.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin-top:1rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:.75rem;padding:1.1rem}
-.card h3{font-size:.85rem}
-.card p{font-size:.78rem;margin-bottom:.2rem}
-.stat{font-size:2.2rem;font-weight:900;line-height:1}
-.stat-sm{font-size:1.4rem;font-weight:800}
-.stat-label{font-size:.7rem;color:var(--muted);margin-top:.2rem}
-.pill{display:inline-block;font-size:.58rem;font-weight:700;padding:.15rem .4rem;border-radius:3px;margin-right:.2rem;letter-spacing:.02em}
-.pill-green{background:rgba(52,211,153,.15);color:var(--green)}
-.pill-amber{background:rgba(251,191,36,.15);color:var(--amber)}
-.pill-red{background:rgba(248,113,113,.15);color:var(--red)}
-.pill-blue{background:rgba(96,165,250,.15);color:var(--blue)}
-.pill-purple{background:rgba(167,139,250,.15);color:var(--accent2)}
-.pill-perf{background:rgba(249,115,22,.15);color:var(--perf)}
-.pill-blog{background:rgba(56,189,248,.15);color:var(--blog)}
-.pill-afil{background:rgba(192,132,252,.15);color:var(--afil)}
-.pill-nurt{background:rgba(45,212,191,.15);color:var(--nurt)}
-.pill-ss{background:rgba(244,114,182,.12);color:var(--pink);border:1px solid rgba(244,114,182,.25)}
-.pill-ms{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
-.tag{display:inline-block;font-size:.65rem;font-weight:600;color:var(--muted);margin-right:.4rem}
-.owner-tag{display:inline-block;font-size:.6rem;font-weight:600;padding:.12rem .35rem;border-radius:3px;background:rgba(129,140,248,.12);color:var(--accent);border:1px solid rgba(129,140,248,.2);margin-left:.3rem}
+.slide-alt{background:var(--bg-alt)}
+.slide-num{position:absolute;top:2rem;right:3rem;font-size:.72rem;color:var(--text-secondary);font-weight:600;letter-spacing:.08em}
+.badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem;padding:.35rem .7rem;background:var(--blue-light);border-radius:20px}
+.badge-orange{color:var(--orange);background:var(--orange-light)}
+.badge-teal{color:var(--teal);background:var(--teal-light)}
+.badge-purple{color:var(--purple);background:var(--purple-light)}
+.badge-pink{color:var(--pink);background:var(--pink-light)}
+.badge-red{color:var(--red);background:var(--red-light)}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:900;line-height:1.12;margin-bottom:.6rem;color:var(--text)}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;color:var(--text)}
+h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem;color:var(--text)}
+p,.desc{color:var(--text-secondary);font-size:.88rem;line-height:1.6;margin-bottom:.5rem}
+.text-blue{color:var(--blue)}
+.text-green{color:var(--green)}
+.text-amber{color:var(--amber)}
+.text-red{color:var(--red)}
+.text-purple{color:var(--purple)}
+.text-pink{color:var(--pink)}
+.text-teal{color:var(--teal)}
+.text-orange{color:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:.75rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:.75rem}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin-top:.75rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--shadow-md)}
+.card h3{font-size:.82rem}
+.card p{font-size:.76rem;margin-bottom:.15rem}
+.stat{font-size:2rem;font-weight:900;line-height:1}
+.stat-sm{font-size:1.3rem;font-weight:800}
+.stat-label{font-size:.68rem;color:var(--text-secondary);margin-top:.2rem}
+.pill{display:inline-block;font-size:.56rem;font-weight:700;padding:.18rem .45rem;border-radius:20px;margin-right:.2rem;letter-spacing:.02em}
+.pill-green{background:var(--green-light);color:var(--green)}
+.pill-amber{background:var(--amber-light);color:var(--amber)}
+.pill-red{background:var(--red-light);color:var(--red)}
+.pill-blue{background:var(--blue-light);color:var(--blue)}
+.pill-purple{background:var(--purple-light);color:var(--purple)}
+.pill-orange{background:var(--orange-light);color:var(--orange)}
+.pill-teal{background:var(--teal-light);color:var(--teal)}
+.pill-pink{background:var(--pink-light);color:var(--pink)}
+.pill-ss{background:var(--pink-light);color:var(--pink);border:1px solid rgba(224,64,160,.15)}
+.pill-ms{background:var(--amber-light);color:#c47f00;border:1px solid rgba(245,166,35,.2)}
+.owner-tag{display:inline-block;font-size:.58rem;font-weight:600;padding:.15rem .4rem;border-radius:20px;background:var(--blue-light);color:var(--blue);margin-left:.25rem}
 .priority-high{border-left:3px solid var(--green)}
 .priority-med{border-left:3px solid var(--amber)}
-.priority-low{border-left:3px solid var(--muted)}
-.mini-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:.5rem}
-.mini-table th{text-align:left;color:var(--muted);font-weight:600;padding:.35rem .5rem;border-bottom:1px solid var(--border);font-size:.62rem;text-transform:uppercase;letter-spacing:.05em}
-.mini-table td{padding:.35rem .5rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text)}
+.mini-table{width:100%;border-collapse:collapse;font-size:.73rem;margin-top:.4rem}
+.mini-table th{text-align:left;color:var(--text-secondary);font-weight:600;padding:.35rem .5rem;border-bottom:1px solid var(--border);font-size:.6rem;text-transform:uppercase;letter-spacing:.06em}
+.mini-table td{padding:.35rem .5rem;border-bottom:1px solid var(--border);color:var(--text)}
 .mini-table tr:last-child td{border-bottom:none}
-.nav{position:fixed;bottom:2rem;right:3rem;display:flex;gap:.5rem;z-index:100}
-.nav button{background:var(--surface);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.nav button:hover{background:rgba(255,255,255,.12)}
-.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .3s ease;z-index:100}
-.authors{position:fixed;bottom:2rem;left:3rem;font-size:.7rem;color:var(--muted);opacity:.5}
-ul{margin:.4rem 0 .4rem 1.1rem}
-li{font-size:.8rem;color:var(--muted);margin-bottom:.3rem;line-height:1.45}
+.nav{position:fixed;bottom:2rem;right:3rem;display:flex;gap:.4rem;z-index:100}
+.nav button{background:var(--blue);border:none;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(44,44,255,.25)}
+.nav button:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(44,44,255,.35)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .3s ease;z-index:100}
+.authors{position:fixed;bottom:2rem;left:3rem;font-size:.68rem;color:var(--text-secondary);opacity:.6}
+.tn-logo{position:fixed;top:1.5rem;left:2.5rem;z-index:50}
+.tn-logo svg{width:28px;height:28px}
+ul{margin:.35rem 0 .35rem 1rem}
+li{font-size:.78rem;color:var(--text-secondary);margin-bottom:.25rem;line-height:1.45}
 li strong{color:var(--text)}
-.section-icon{font-size:1.5rem;margin-bottom:.5rem}
-.initiative-card{background:var(--surface);border:1px solid var(--border);border-radius:.6rem;padding:.65rem .9rem;margin-bottom:.45rem;display:flex;align-items:flex-start;gap:.6rem}
+.initiative-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem .85rem;margin-bottom:.4rem;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:.5rem}
 .initiative-card .init-content{flex:1}
-.initiative-card .init-content p{margin:0;font-size:.78rem}
-.initiative-card .init-meta{display:flex;gap:.3rem;margin-top:.3rem;flex-wrap:wrap}
+.initiative-card .init-content p{margin:0;font-size:.76rem}
+.initiative-card .init-meta{display:flex;gap:.25rem;margin-top:.25rem;flex-wrap:wrap}
+.section-divider{width:40px;height:3px;border-radius:2px;margin-bottom:.75rem}
+.hero-gradient{background:linear-gradient(135deg,var(--bg) 0%,#f0f0ff 50%,var(--bg-alt) 100%)}
 @media(max-width:900px){.slide{padding:2rem 2rem}.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -74,87 +111,84 @@ li strong{color:var(--text)}
 
 <div class="progress" id="progress"></div>
 
+<div class="tn-logo">
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#2C2CFF"/><path d="M12 14h16v3H22v11h-4V17h-6v-3z" fill="#fff"/></svg>
+</div>
+
 <div class="deck" id="deck">
 
 <!-- SLIDE 1: TITLE -->
-<div class="slide active" data-slide="0">
+<div class="slide active hero-gradient" data-slide="0">
 <span class="badge">Acquisition Growth &middot; Argentina &middot; Q1 2026</span>
-<h1>Plan de Acci&oacute;n<br><span class="highlight">por Palancas</span></h1>
-<p style="font-size:1.05rem;max-width:620px">Iniciativas priorizadas por palanca de ejecuci&oacute;n para que cada l&iacute;der vea sus action items, owners y nivel de prioridad.</p>
-<div class="grid4" style="margin-top:2rem">
-<div class="card" style="text-align:center;border-top:3px solid var(--perf)">
-<div style="font-size:1.3rem;margin-bottom:.3rem">&#9889;</div>
-<h3 style="color:var(--perf);font-size:.8rem">Performance</h3>
-<p style="font-size:.7rem">Pauta, Search, Demand Gen</p>
+<h1>Plan de Acci&oacute;n<br><span class="text-blue">por Palancas</span></h1>
+<p style="font-size:1rem;max-width:580px;color:var(--text-secondary)">Iniciativas priorizadas por palanca de ejecuci&oacute;n para que cada l&iacute;der vea sus action items, owners y nivel de prioridad.</p>
+<div class="grid4" style="margin-top:1.75rem">
+<div class="card" style="text-align:center;border-top:3px solid var(--orange)">
+<div class="stat-sm text-orange" style="margin-bottom:.2rem">5</div>
+<h3 style="color:var(--orange);font-size:.75rem">Performance</h3>
+<p style="font-size:.65rem">Pauta, Search, Demand Gen</p>
 </div>
-<div class="card" style="text-align:center;border-top:3px solid var(--blog)">
-<div style="font-size:1.3rem;margin-bottom:.3rem">&#9997;</div>
-<h3 style="color:var(--blog);font-size:.8rem">Blog / Tools</h3>
-<p style="font-size:.7rem">Contenido org&aacute;nico, SEO, descargables</p>
+<div class="card" style="text-align:center;border-top:3px solid var(--blue)">
+<div class="stat-sm text-blue" style="margin-bottom:.2rem">4</div>
+<h3 style="color:var(--blue);font-size:.75rem">Blog / Tools</h3>
+<p style="font-size:.65rem">Contenido org&aacute;nico, SEO, descargables</p>
 </div>
-<div class="card" style="text-align:center;border-top:3px solid var(--afil)">
-<div style="font-size:1.3rem;margin-bottom:.3rem">&#129309;</div>
-<h3 style="color:var(--afil);font-size:.8rem">Afiliados</h3>
-<p style="font-size:.7rem">Webinars, comparativas, partnerships</p>
+<div class="card" style="text-align:center;border-top:3px solid var(--purple)">
+<div class="stat-sm text-purple" style="margin-bottom:.2rem">8</div>
+<h3 style="color:var(--purple);font-size:.75rem">Afiliados</h3>
+<p style="font-size:.65rem">Webinars, comparativas, partnerships</p>
 </div>
-<div class="card" style="text-align:center;border-top:3px solid var(--nurt)">
-<div style="font-size:1.3rem;margin-bottom:.3rem">&#128140;</div>
-<h3 style="color:var(--nurt);font-size:.8rem">Nurturing</h3>
-<p style="font-size:.7rem">Email, WA, secuencias, reactivaci&oacute;n</p>
+<div class="card" style="text-align:center;border-top:3px solid var(--teal)">
+<div class="stat-sm text-teal" style="margin-bottom:.2rem">4</div>
+<h3 style="color:var(--teal);font-size:.75rem">Nurturing</h3>
+<p style="font-size:.65rem">Email, WA, secuencias, reactivaci&oacute;n</p>
 </div>
 </div>
-<div style="margin-top:1.5rem">
-<p style="font-size:.78rem;color:var(--muted)">Squads: <span class="pill pill-ss">Social Sellers</span> <span class="pill pill-ms">Merchant Sellers</span> &nbsp;&middot;&nbsp; Tres niveles: <span class="pill pill-green">BAU</span> <span class="pill pill-amber">Experiments</span> <span class="pill pill-purple">Bets</span></p>
+<div style="margin-top:1.25rem">
+<p style="font-size:.75rem;color:var(--text-secondary)">Squads: <span class="pill pill-ss">Social Sellers</span> <span class="pill pill-ms">Merchant Sellers</span> &nbsp;&middot;&nbsp; Niveles: <span class="pill pill-green">BAU</span> <span class="pill pill-amber">Experiments</span> <span class="pill pill-purple">Bets</span></p>
 </div>
 </div>
 
 <!-- SLIDE 2: BIG BETS -->
-<div class="slide" data-slide="1">
+<div class="slide slide-alt" data-slide="1">
 <div class="slide-num">02 / 10</div>
-<span class="badge" style="border-color:rgba(167,139,250,.3);color:var(--accent2)">Bets</span>
-<h2>Big Bets <span style="color:var(--accent2)">&mdash; Proyectos grandes</span></h2>
+<span class="badge-purple badge">Bets</span>
+<h2>Big Bets <span class="text-purple">&mdash; Proyectos grandes</span></h2>
 <p>Requieren planificaci&oacute;n y presupuesto dedicado. Involucran m&uacute;ltiples palancas. Son la prioridad m&aacute;xima del squad.</p>
 
-<div class="grid2" style="margin-top:1.25rem">
+<div class="grid2" style="margin-top:1rem">
 <div class="card" style="border-top:3px solid var(--pink)">
-<h3 style="color:var(--pink);margin-bottom:.6rem">Bet A: Challenge &ldquo;Vender por redes sociales&rdquo;</h3>
-<p style="font-size:.68rem;color:var(--green);font-weight:600;margin-bottom:.5rem">ONGOING DESDE MARZO &middot; CICLO 6 MESES</p>
+<h3 style="color:var(--pink);margin-bottom:.5rem">Bet A: Challenge &ldquo;Vender por redes sociales&rdquo;</h3>
+<p style="font-size:.65rem;color:var(--green);font-weight:700;margin-bottom:.4rem">ONGOING DESDE MARZO &middot; CICLO 6 MESES</p>
 <table class="mini-table">
 <tbody>
-<tr><td style="width:90px;color:var(--muted);font-weight:600;font-size:.7rem">Qu&eacute;</td><td style="font-size:.75rem">Challenge o masterclass mensual con afiliado especialista en redes sociales + productos f&iacute;sicos</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Objetivo</td><td style="font-size:.75rem">Leads de social sellers &rarr; nurturing especializado &rarr; conversi&oacute;n a largo plazo</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Mec&aacute;nica</td><td style="font-size:.75rem">Afiliados gestiona afiliado &rarr; Perf pauta convocatoria &rarr; Nurturing arma secuencia post-challenge</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Timing</td><td style="font-size:.75rem">1 por mes, marzo-agosto 2026</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">M&eacute;trica</td><td style="font-size:.75rem">Leads generados, % trial, % conversi&oacute;n (funnel largo)</td></tr>
+<tr><td style="width:85px;color:var(--text-secondary);font-weight:600;font-size:.68rem">Qu&eacute;</td><td style="font-size:.73rem">Challenge o masterclass mensual con afiliado especialista en redes sociales + productos f&iacute;sicos</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Objetivo</td><td style="font-size:.73rem">Leads de social sellers &rarr; nurturing especializado &rarr; conversi&oacute;n a largo plazo</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Mec&aacute;nica</td><td style="font-size:.73rem">Afiliados gestiona afiliado &rarr; Perf pauta convocatoria &rarr; Nurturing arma secuencia post-challenge</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Timing</td><td style="font-size:.73rem">1 por mes, marzo-agosto 2026</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">M&eacute;trica</td><td style="font-size:.73rem">Leads generados, % trial, % conversi&oacute;n (funnel largo)</td></tr>
 </tbody>
 </table>
-<div style="margin-top:.6rem">
-<span class="pill pill-ss">Social Sellers</span>
-<span class="owner-tag">Afiliados</span><span class="owner-tag">Perf</span><span class="owner-tag">Nurturing</span>
-</div>
+<div style="margin-top:.5rem"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Afiliados</span><span class="owner-tag">Perf</span><span class="owner-tag">Nurturing</span></div>
 </div>
 <div class="card" style="border-top:3px solid var(--amber)">
-<h3 style="color:var(--amber);margin-bottom:.6rem">Bet B: Piloto &ldquo;Shark Tank&rdquo;</h3>
-<p style="font-size:.68rem;color:var(--amber);font-weight:600;margin-bottom:.5rem">PLANIFICACI&Oacute;N MARZO &middot; EJECUCI&Oacute;N ABRIL-MAYO</p>
+<h3 style="color:#c47f00;margin-bottom:.5rem">Bet B: Piloto &ldquo;Shark Tank&rdquo;</h3>
+<p style="font-size:.65rem;color:var(--amber);font-weight:700;margin-bottom:.4rem">PLANIFICACI&Oacute;N MARZO &middot; EJECUCI&Oacute;N ABRIL-MAYO</p>
 <table class="mini-table">
 <tbody>
-<tr><td style="width:90px;color:var(--muted);font-weight:600;font-size:.7rem">Qu&eacute;</td><td style="font-size:.75rem">Convocatoria ~30 social sellers SIN tienda online. Workshops presenciales en oficina. Grabaci&oacute;n del proceso. Tiendas TN gratis 3-6 meses.</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Convocatoria</td><td style="font-size:.75rem">Afiliado con reach (Nati Kargel) + formulario filtra: vende por redes, no tiene tienda</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Formato</td><td style="font-size:.75rem">4-5 sesiones presenciales. Entender negocio, armar tienda, acompa&ntilde;ar primeras ventas. Grabar testimonios.</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Presupuesto</td><td style="font-size:.75rem">~$3-5K USD (producci&oacute;n audiovisual, premios, tiendas gratis)</td></tr>
-<tr><td style="color:var(--muted);font-weight:600;font-size:.7rem">Conexi&oacute;n H2</td><td style="font-size:.75rem">Si funciona &rarr; escala con productora, formato reality (Sofi Conas)</td></tr>
+<tr><td style="width:85px;color:var(--text-secondary);font-weight:600;font-size:.68rem">Qu&eacute;</td><td style="font-size:.73rem">Convocatoria ~30 social sellers SIN tienda online. Workshops presenciales en oficina. Grabaci&oacute;n del proceso. Tiendas TN gratis 3-6 meses.</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Convocatoria</td><td style="font-size:.73rem">Afiliado con reach (Nati Kargel) + formulario filtra: vende por redes, no tiene tienda</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Formato</td><td style="font-size:.73rem">4-5 sesiones presenciales. Entender negocio, armar tienda, acompa&ntilde;ar primeras ventas. Grabar testimonios.</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Presupuesto</td><td style="font-size:.73rem">~$3-5K USD (producci&oacute;n audiovisual, premios, tiendas gratis)</td></tr>
+<tr><td style="color:var(--text-secondary);font-weight:600;font-size:.68rem">Conexi&oacute;n H2</td><td style="font-size:.73rem">Si funciona &rarr; escala con productora, formato reality (Sofi Conas)</td></tr>
 </tbody>
 </table>
-<div style="margin-top:.6rem">
-<span class="pill pill-ss">Social Sellers</span>
-<span class="owner-tag">Frank</span><span class="owner-tag">Afiliados</span><span class="owner-tag">Nati Kargel</span>
+<div style="margin-top:.5rem"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Frank</span><span class="owner-tag">Afiliados</span><span class="owner-tag">Nati Kargel</span></div>
 </div>
 </div>
-</div>
-
-<div class="card" style="margin-top:1rem;border-left:3px solid var(--red)">
-<h3 style="color:var(--red);font-size:.8rem;margin-bottom:.3rem">Pendiente: bajar con Frank</h3>
-<p style="font-size:.75rem;margin:0">Setear expectativas de timing (no es para 2 semanas, es macro). Armar formulario de postulaci&oacute;n. Identificar participantes: perfiles IG con &ldquo;pedidos al WA&rdquo;, vendedores FB Marketplace, participantes challenges anteriores. Considerar incluir Product Growth.</p>
+<div class="card" style="margin-top:.75rem;border-left:3px solid var(--red);background:var(--red-light)">
+<h3 style="color:var(--red);font-size:.78rem;margin-bottom:.2rem">Pendiente: bajar con Frank</h3>
+<p style="font-size:.73rem;margin:0">Setear expectativas de timing. Armar formulario de postulaci&oacute;n. Identificar participantes: perfiles IG con &ldquo;pedidos al WA&rdquo;, vendedores FB Marketplace, participantes challenges anteriores.</p>
 </div>
 </div>
 
@@ -164,64 +198,65 @@ li strong{color:var(--text)}
 <span class="badge">Visi&oacute;n general</span>
 <h2>Resumen por palanca</h2>
 <p>Trabajamos como <strong style="color:var(--text)">one team</strong>, no por squads. UTMs unificados para trackear impacto combinado.</p>
-<div class="grid4" style="margin-top:1rem">
-<div class="card" style="border-top:3px solid var(--perf);text-align:center">
-<div class="stat-sm" style="color:var(--perf)">5</div>
+<div class="grid4" style="margin-top:.75rem">
+<div class="card" style="border-top:3px solid var(--orange);text-align:center">
+<div class="stat-sm text-orange">5</div>
 <div class="stat-label">Iniciativas Performance</div>
-<p style="font-size:.7rem;margin-top:.4rem">Foco: Demand Gen, reposicionar ads SS, est&aacute;ticos competidores</p>
+<p style="font-size:.65rem;margin-top:.3rem">Demand Gen, est&aacute;ticos competidores, ads SS</p>
 </div>
-<div class="card" style="border-top:3px solid var(--blog);text-align:center">
-<div class="stat-sm" style="color:var(--blog)">4</div>
+<div class="card" style="border-top:3px solid var(--blue);text-align:center">
+<div class="stat-sm text-blue">4</div>
 <div class="stat-label">Iniciativas Blog / Tools</div>
-<p style="font-size:.7rem;margin-top:.4rem">Foco: contenido WA + IA, lead magnets, reframear ecosistema</p>
+<p style="font-size:.65rem;margin-top:.3rem">Contenido WA + IA, lead magnets, reframear ecosistema</p>
 </div>
-<div class="card" style="border-top:3px solid var(--afil);text-align:center">
-<div class="stat-sm" style="color:var(--afil)">8</div>
+<div class="card" style="border-top:3px solid var(--purple);text-align:center">
+<div class="stat-sm text-purple">8</div>
 <div class="stat-label">Iniciativas Afiliados</div>
-<p style="font-size:.7rem;margin-top:.4rem">Foco: 2 Bets + webinars, comparativas YT, landings unbranded</p>
+<p style="font-size:.65rem;margin-top:.3rem">2 Bets + webinars, comparativas, landings</p>
 </div>
-<div class="card" style="border-top:3px solid var(--nurt);text-align:center">
-<div class="stat-sm" style="color:var(--nurt)">4</div>
+<div class="card" style="border-top:3px solid var(--teal);text-align:center">
+<div class="stat-sm text-teal">4</div>
 <div class="stat-label">Iniciativas Nurturing</div>
-<p style="font-size:.7rem;margin-top:.4rem">Foco: secuencias por dolor, migradores, reactivaci&oacute;n trials</p>
+<p style="font-size:.65rem;margin-top:.3rem">Secuencias por dolor, migradores, reactivaci&oacute;n</p>
 </div>
 </div>
-<div class="grid2" style="margin-top:1.25rem">
+<div class="grid2" style="margin-top:1rem">
 <div class="card" style="border-left:3px solid var(--amber)">
-<h3 style="color:var(--amber)">ICP1 &mdash; Merchant Sellers</h3>
+<h3 style="color:#c47f00">ICP1 &mdash; Merchant Sellers</h3>
 <p>2,394 trials desde competidores D2C &rarr; 540 NPs (H2 2025)</p>
-<p style="margin:0"><strong style="color:var(--green)">Meta H1 2026: 631+ NPs</strong> <span style="font-size:.72rem;color:var(--muted)">(+20% ET/Shopify, +10% WC/TN)</span></p>
+<p style="margin:0"><strong class="text-green">Meta H1 2026: 631+ NPs</strong> <span style="font-size:.7rem;color:var(--text-secondary)">(+20% ET/Shopify, +10% WC/TN)</span></p>
 </div>
 <div class="card" style="border-left:3px solid var(--pink)">
 <h3 style="color:var(--pink)">ICP2 &mdash; Social Sellers</h3>
 <p>22,865 trials desde RRSS &mdash; solo 1% llega a primera venta</p>
-<p style="margin:0"><strong style="color:var(--pink)">325-430K</strong> <span style="font-size:.72rem;color:var(--muted)">social sellers potenciales en AR. Captamos &lt;2% del TAM.</span></p>
+<p style="margin:0"><strong class="text-pink">325-430K</strong> <span style="font-size:.7rem;color:var(--text-secondary)">social sellers potenciales en AR. Captamos &lt;2% del TAM.</span></p>
 </div>
 </div>
 </div>
 
 <!-- SLIDE 4: PERFORMANCE -->
-<div class="slide" data-slide="3">
+<div class="slide slide-alt" data-slide="3">
 <div class="slide-num">04 / 10</div>
-<span class="badge" style="border-color:rgba(249,115,22,.3);color:var(--perf)">Performance</span>
-<h2 style="color:var(--perf)">Iniciativas de Performance</h2>
+<span class="badge-orange badge">Performance</span>
+<div class="section-divider" style="background:var(--orange)"></div>
+<h2>Iniciativas de Performance</h2>
 <p>Pauta paga, Search, Demand Gen, TikTok Ads. Foco en capturar demanda activa de competidores y social sellers.</p>
 
-<div style="margin-top:1rem">
-<h3 style="color:var(--green);font-size:.8rem;margin-bottom:.6rem">PRIORIDAD ALTA &mdash; Quick Wins</h3>
+<div style="margin-top:.75rem">
+<h3 style="color:var(--green);font-size:.75rem;margin-bottom:.5rem">PRIORIDAD ALTA</h3>
 
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Est&aacute;tico Meta: &ldquo;Shopify vs TN, &iquest;cu&aacute;l me conviene?&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Comparativa directa en formato est&aacute;tico para captar tr&aacute;fico de merchants evaluando Shopify.</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Comparativa directa en formato est&aacute;tico para captar tr&aacute;fico de merchants evaluando Shopify.</p>
 <div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Perf</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-high">
 <div class="init-content">
-<p><strong>Demand Gen keywords competidores</strong> (login, iniciar sesi&oacute;n) &rarr; LP con m&oacute;dulo migraci&oacute;n Autom&aacute;gico</p>
-<p style="color:var(--muted);font-size:.72rem">Capturar tr&aacute;fico de merchants buscando acceder a sus plataformas actuales.</p>
+<p><strong>Demand Gen keywords competidores</strong> (login, iniciar sesi&oacute;n) &rarr; LP con Autom&aacute;gico</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Capturar tr&aacute;fico de merchants buscando acceder a sus plataformas actuales.</p>
 <div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Perf</span></div>
 </div>
 </div>
@@ -229,17 +264,17 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Reposicionar comunicaci&oacute;n de adquisici&oacute;n hacia el dolor del SS</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Ads Meta enfocados en dolores, no features. &ldquo;&iquest;Vend&eacute;s por redes y no das m&aacute;s de contestar mensajes?&rdquo; Landing A/B test dolor vs. feature.</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Ads Meta enfocados en dolores, no features. Landing A/B test dolor vs. feature.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-green">Bajo-Medio esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Perf</span></div>
 </div>
 </div>
 
-<h3 style="color:var(--amber);font-size:.8rem;margin-bottom:.6rem;margin-top:1rem">PRIORIDAD MEDIA</h3>
+<h3 style="color:var(--amber);font-size:.75rem;margin-bottom:.5rem;margin-top:.75rem">PRIORIDAD MEDIA</h3>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
 <p><strong>TikTok Ads Search: Tienda Negocio y TN</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Captura de searches en TikTok para Tienda Negocio (sin dar entidad directa).</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Captura de searches en TikTok para Tienda Negocio (sin dar entidad directa).</p>
 <div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-amber">Medio imp.</span><span class="owner-tag">Perf</span></div>
 </div>
 </div>
@@ -247,7 +282,7 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-med">
 <div class="init-content">
 <p><strong>Webinar powered: pauta de convocatoria</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Componente de Performance para pautar convocatorias de webinars con afiliados expertos en temas dolor (ej: contador para formalizaci&oacute;n).</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Pautar convocatorias de webinars con afiliados expertos en temas dolor.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Perf + Afiliados</span></div>
 </div>
 </div>
@@ -257,21 +292,22 @@ li strong{color:var(--text)}
 <!-- SLIDE 5: BLOG / TOOLS -->
 <div class="slide" data-slide="4">
 <div class="slide-num">05 / 10</div>
-<span class="badge" style="border-color:rgba(56,189,248,.3);color:var(--blog)">Blog / Tools</span>
-<h2 style="color:var(--blog)">Iniciativas de Blog / Tools</h2>
+<span class="badge">Blog / Tools</span>
+<div class="section-divider" style="background:var(--blue)"></div>
+<h2>Iniciativas de Blog / Tools</h2>
 <p>Contenido org&aacute;nico, SEO, descargables. Foco en capturar b&uacute;squedas y educar.</p>
 
 <div style="margin-top:.75rem">
-<h3 style="color:var(--green);font-size:.78rem;margin-bottom:.5rem">PRIORIDAD ALTA</h3>
+<h3 style="color:var(--green);font-size:.75rem;margin-bottom:.5rem">PRIORIDAD ALTA</h3>
 
-<div class="initiative-card priority-high" style="padding:.9rem 1.1rem">
+<div class="initiative-card priority-high" style="padding:.85rem 1rem">
 <div class="init-content">
 <p><strong>Contenido WhatsApp + Business AI + Cat&aacute;logo: paquete integrado</strong></p>
-<p style="color:var(--muted);font-size:.72rem;margin-top:.3rem">Meta lanz&oacute; Business AI en Argentina &rarr; hot topic, hay que accionar ahora. Un paquete de contenido que capitaliza la ola:</p>
-<ul style="margin:.4rem 0 .4rem 1rem">
-<li style="font-size:.72rem;color:var(--muted)"><strong style="color:var(--text)">Blogpost</strong> &ldquo;C&oacute;mo automatizar tus ventas por WhatsApp con IA&rdquo; &mdash; embudo de ventas por WA con Chat Nube como pieza central. Cat&aacute;logo + pagos + env&iacute;os + IA en un solo flujo.</li>
-<li style="font-size:.72rem;color:var(--muted)"><strong style="color:var(--text)">Lead magnet</strong> descargable: scripts de venta por WA + plantillas de respuestas r&aacute;pidas. Pide WA como dato de contacto &rarr; alimenta nurturing SS.</li>
-<li style="font-size:.72rem;color:var(--muted)"><strong style="color:var(--text)">Contenido modelo h&iacute;brido</strong> tienda + WA: &ldquo;Cat&aacute;logo + WA para cerrar ventas&rdquo;. Legitima c&oacute;mo vende el social seller hoy.</li>
+<p style="color:var(--text-secondary);font-size:.7rem;margin-top:.25rem">Meta lanz&oacute; Business AI en Argentina &rarr; hot topic, hay que accionar ahora. Un paquete de contenido que capitaliza la ola:</p>
+<ul style="margin:.3rem 0 .3rem 1rem">
+<li style="font-size:.7rem;color:var(--text-secondary)"><strong style="color:var(--text)">Blogpost</strong> &ldquo;C&oacute;mo automatizar tus ventas por WhatsApp con IA&rdquo; &mdash; embudo de ventas por WA con Chat Nube como pieza central.</li>
+<li style="font-size:.7rem;color:var(--text-secondary)"><strong style="color:var(--text)">Lead magnet</strong> descargable: scripts de venta por WA + plantillas. Pide WA como dato &rarr; alimenta nurturing SS.</li>
+<li style="font-size:.7rem;color:var(--text-secondary)"><strong style="color:var(--text)">Contenido modelo h&iacute;brido</strong> tienda + WA: &ldquo;Cat&aacute;logo + WA para cerrar ventas&rdquo;.</li>
 </ul>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-green">Alto imp.</span><span class="pill pill-red">URGENTE</span><span class="owner-tag">Blog</span></div>
 </div>
@@ -280,46 +316,47 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Reframear ecosistema TN desde dolores</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Reescribir descripciones de herramientas en lenguaje de dolor. Art&iacute;culo comparativo &ldquo;dolores SS vs. soluciones TN&rdquo;.</p>
+<p style="color:var(--text-secondary);font-size:.7rem">Reescribir descripciones de herramientas en lenguaje de dolor. Art&iacute;culo &ldquo;dolores SS vs. soluciones TN&rdquo;.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-green">Bajo-Medio esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Blog</span></div>
 </div>
 </div>
 
-<h3 style="color:var(--amber);font-size:.78rem;margin-bottom:.5rem;margin-top:1rem">PRIORIDAD MEDIA</h3>
+<h3 style="color:var(--amber);font-size:.75rem;margin-bottom:.5rem;margin-top:.75rem">PRIORIDAD MEDIA</h3>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
 <p><strong>Historias de Sue&ntilde;o: dolor/soluci&oacute;n</strong></p>
-<p style="color:var(--muted);font-size:.72rem">Hooks tipo &ldquo;vend&iacute;a contestando 400 mensajes y ahora...&rdquo; Caso: Experiencia Sabia.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="pill pill-amber">Medio imp.</span><span class="owner-tag">Blog</span></div>
+<p style="color:var(--text-secondary);font-size:.7rem">Hooks tipo &ldquo;vend&iacute;a contestando 400 mensajes y ahora...&rdquo; Caso: Experiencia Sabia.</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Blog</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
 <p><strong>Checklist migraci&oacute;n Shopify</strong></p>
-<p style="color:var(--muted);font-size:.72rem">&ldquo;Tu feature all&aacute; &rarr; c&oacute;mo es ac&aacute; en TN&rdquo;. Descargable + landing.</p>
-<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-amber">Medio imp.</span><span class="owner-tag">Blog</span></div>
+<p style="color:var(--text-secondary);font-size:.7rem">&ldquo;Tu feature all&aacute; &rarr; c&oacute;mo es ac&aacute; en TN&rdquo;. Descargable + landing.</p>
+<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="owner-tag">Blog</span></div>
 </div>
 </div>
 </div>
 </div>
 
 <!-- SLIDE 6: AFILIADOS -->
-<div class="slide" data-slide="5">
+<div class="slide slide-alt" data-slide="5">
 <div class="slide-num">06 / 10</div>
-<span class="badge" style="border-color:rgba(192,132,252,.3);color:var(--afil)">Afiliados</span>
-<h2 style="color:var(--afil)">Iniciativas de Afiliados</h2>
+<span class="badge-purple badge">Afiliados</span>
+<div class="section-divider" style="background:var(--purple)"></div>
+<h2>Iniciativas de Afiliados</h2>
 <p>Webinars, comparativas YouTube/TikTok, landings unbranded, partnerships con afiliados.</p>
 
-<div class="grid2" style="margin-top:.75rem">
+<div class="grid2" style="margin-top:.5rem">
 <div>
-<h3 style="color:var(--green);font-size:.78rem;margin-bottom:.5rem">PRIORIDAD ALTA &mdash; Bets</h3>
+<h3 style="color:var(--green);font-size:.73rem;margin-bottom:.4rem">PRIORIDAD ALTA &mdash; Bets</h3>
 
 <div class="initiative-card priority-high" style="border-left:3px solid var(--pink)">
 <div class="init-content">
 <p><strong>Bet A: Challenge &ldquo;Vender por redes sociales&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Masterclass mensual con afiliado especialista. Ciclo de 6 meses (mar-ago). Perf pauta convocatoria, Nurturing arma secuencia post-challenge.</p>
+<p style="color:var(--text-secondary);font-size:.68rem">Masterclass mensual con afiliado. Ciclo 6 meses (mar-ago). Perf pauta, Nurturing arma secuencia.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-purple">BET</span><span class="owner-tag">Afiliados</span><span class="owner-tag">Perf</span><span class="owner-tag">Nurturing</span></div>
 </div>
 </div>
@@ -327,7 +364,7 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high" style="border-left:3px solid var(--amber)">
 <div class="init-content">
 <p><strong>Bet B: Piloto &ldquo;Shark Tank&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Convocatoria ~30 SS sin tienda. Workshops presenciales. Grabaci&oacute;n. Tiendas gratis 3-6 meses. Planificaci&oacute;n marzo, ejecuci&oacute;n abril-mayo.</p>
+<p style="color:var(--text-secondary);font-size:.68rem">~30 SS sin tienda. Workshops presenciales. Grabaci&oacute;n. Tiendas gratis 3-6 meses.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-purple">BET</span><span class="owner-tag">Frank</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
@@ -335,67 +372,67 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Bonos especiales Afiliados por migrador confirmado</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Top 5 transversal. Incentivos diferenciados para afiliados que traigan tiendas migradas de competidores.</p>
-<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Afiliados</span></div>
+<p style="color:var(--text-secondary);font-size:.68rem">Incentivos diferenciados para afiliados que traigan tiendas migradas de competidores.</p>
+<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 </div>
 <div>
-<h3 style="color:var(--amber);font-size:.78rem;margin-bottom:.5rem">PRIORIDAD MEDIA</h3>
+<h3 style="color:var(--amber);font-size:.73rem;margin-bottom:.4rem">PRIORIDAD MEDIA</h3>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
-<p><strong>Webinar &ldquo;C&oacute;mo vender m&aacute;s por WhatsApp sin volverte loco de mensajes&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Afiliado especialista en ventas conversacionales. Demo de Chat Nube como cierre.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados</span></div>
-</div>
-</div>
-
-<div class="initiative-card priority-med">
-<div class="init-content">
-<p><strong>Comparativa afiliados YT/TikTok: &ldquo;vender por redes vs. con tienda&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Keywords de alto volumen. Enfoque: &ldquo;lo que hac&eacute;s est&aacute; bien, hacelo mejor&rdquo;.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados</span></div>
+<p><strong>Webinar &ldquo;C&oacute;mo vender m&aacute;s por WA sin volverte loco&rdquo;</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">Afiliado especialista en ventas conversacionales. Demo Chat Nube.</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
-<p><strong>Caipi Style: colaboraci&oacute;n masterclass o recorte de podcast</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Ya filma en oficinas TN. Merchants la perciben como TN. Para pauta.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados + Brand</span></div>
+<p><strong>Comparativa afiliados YT/TikTok: &ldquo;redes vs. tienda&rdquo;</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">Keywords alto volumen. &ldquo;Lo que hac&eacute;s est&aacute; bien, hacelo mejor.&rdquo;</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-ms">Merchant Sellers</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
-<p><strong>Landing unbranded con afiliado para hablar de pains</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Ej: AFIP/ARCA, formalizaci&oacute;n. Menos brand, m&aacute;s &ldquo;este sabe&rdquo;.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-green">Bajo-Medio esf.</span><span class="owner-tag">Afiliados</span></div>
+<p><strong>Caipi Style: masterclass o recorte de podcast</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">Ya filma en oficinas TN. Para pauta.</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Afiliados + Brand</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
-<p><strong>Webinar powered: afiliado experto en tema dolor</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Ej: contador para formalizaci&oacute;n. Menos brand, m&aacute;s &ldquo;este sabe&rdquo;. Pauta de Perf.</p>
-<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados + Perf</span></div>
+<p><strong>Landing unbranded con afiliado para pains</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">AFIP/ARCA, formalizaci&oacute;n. Menos brand, m&aacute;s &ldquo;este sabe&rdquo;.</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
-<p><strong>&ldquo;Costo real de WooCommerce&rdquo; &mdash; tutorial con afiliado t&eacute;cnico</strong></p>
-<p style="color:var(--muted);font-size:.7rem">YouTube, tono aut&eacute;ntico (&ldquo;la posta&rdquo;). Hosting + plugins + dev = m&aacute;s caro que TN.</p>
-<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados</span></div>
+<p><strong>Webinar powered: afiliado experto en dolor</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">Contador, fiscal. Pauta de Perf.</p>
+<div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Afiliados + Perf</span></div>
+</div>
+</div>
+
+<div class="initiative-card priority-med">
+<div class="init-content">
+<p><strong>&ldquo;Costo real de WooCommerce&rdquo; &mdash; tutorial afiliado</strong></p>
+<p style="color:var(--text-secondary);font-size:.68rem">YouTube, tono aut&eacute;ntico.</p>
+<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-med">
 <div class="init-content">
 <p><strong>M&oacute;dulo Maestr&iacute;a Ecodiem: &ldquo;C&oacute;mo migrar a TN&rdquo;</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Top 5 transversal. Con amplificaci&oacute;n v&iacute;a Performance.</p>
-<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="owner-tag">Afiliados</span></div>
+<p style="color:var(--text-secondary);font-size:.68rem">Con amplificaci&oacute;n v&iacute;a Performance.</p>
+<div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 </div>
@@ -405,25 +442,26 @@ li strong{color:var(--text)}
 <!-- SLIDE 7: NURTURING -->
 <div class="slide" data-slide="6">
 <div class="slide-num">07 / 10</div>
-<span class="badge" style="border-color:rgba(45,212,191,.3);color:var(--nurt)">Nurturing</span>
-<h2 style="color:var(--nurt)">Iniciativas de Nurturing</h2>
+<span class="badge-teal badge">Nurturing</span>
+<div class="section-divider" style="background:var(--teal)"></div>
+<h2>Iniciativas de Nurturing</h2>
 <p>Secuencias de email/WA, reactivaci&oacute;n de trials, comunicaci&oacute;n por dolor.</p>
 
-<div style="margin-top:1rem">
-<h3 style="color:var(--green);font-size:.8rem;margin-bottom:.6rem">PRIORIDAD ALTA</h3>
+<div style="margin-top:.75rem">
+<h3 style="color:var(--green);font-size:.75rem;margin-bottom:.5rem">PRIORIDAD ALTA</h3>
 
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Nurturing SS por dolor + jornada + FOMO</strong></p>
-<p style="color:var(--muted);font-size:.75rem">&ldquo;&iquest;Segu&iacute;s contestando mensajes uno por uno?&rdquo; en vez de &ldquo;configur&aacute; tu env&iacute;o&rdquo;. Reescribir toda la secuencia de comunicaci&oacute;n post-trial desde el lenguaje del dolor del social seller.</p>
+<p style="color:var(--text-secondary);font-size:.72rem">&ldquo;&iquest;Segu&iacute;s contestando mensajes uno por uno?&rdquo; en vez de &ldquo;configur&aacute; tu env&iacute;o&rdquo;. Reescribir toda la secuencia post-trial desde el lenguaje del dolor del social seller.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Nurturing</span></div>
 </div>
 </div>
 
 <div class="initiative-card priority-high">
 <div class="init-content">
-<p><strong>Nurturing espec&iacute;fico migradores: secuencia diferenciada por plataforma de origen</strong></p>
-<p style="color:var(--muted);font-size:.75rem">Email/WA espec&iacute;ficos para leads por plataforma (Empretienda, Shopify, WooCommerce). Dolor diferenciado + CTA a Autom&aacute;gico/LitExtension seg&uacute;n origen.</p>
+<p><strong>Nurturing espec&iacute;fico migradores: secuencia por plataforma de origen</strong></p>
+<p style="color:var(--text-secondary);font-size:.72rem">Email/WA espec&iacute;ficos para leads de Empretienda, Shopify, WooCommerce. Dolor diferenciado + CTA a Autom&aacute;gico/LitExtension.</p>
 <div class="init-meta"><span class="pill pill-ms">Merchant Sellers</span><span class="pill pill-amber">Medio esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Nurturing</span></div>
 </div>
 </div>
@@ -431,7 +469,7 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Reactivaci&oacute;n de trials inactivos con foco en dolores</strong></p>
-<p style="color:var(--muted);font-size:.75rem">Contactar por WA o email a trials que no volvieron al admin. Incluye llamadas de 15 min con especialistas para tiendas con potencial. Habilitar a afiliados para que hagan lo mismo.</p>
+<p style="color:var(--text-secondary);font-size:.72rem">Contactar por WA o email a trials que no volvieron al admin. Llamadas de 15 min con especialistas. Habilitar a afiliados para lo mismo.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-amber">Medio-Alto esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Nurturing</span></div>
 </div>
 </div>
@@ -439,7 +477,7 @@ li strong{color:var(--text)}
 <div class="initiative-card priority-high">
 <div class="init-content">
 <p><strong>Lead magnet WA &rarr; Nurturing SS</strong></p>
-<p style="color:var(--muted);font-size:.75rem">El descargable de scripts de venta por WA alimenta directamente la secuencia de nurturing. Flujo: descarga &rarr; dato WA &rarr; secuencia por dolor.</p>
+<p style="color:var(--text-secondary);font-size:.72rem">El descargable de scripts alimenta directamente la secuencia de nurturing. Flujo: descarga &rarr; dato WA &rarr; secuencia por dolor.</p>
 <div class="init-meta"><span class="pill pill-ss">Social Sellers</span><span class="pill pill-green">Bajo esf.</span><span class="pill pill-green">Alto imp.</span><span class="owner-tag">Nurturing + Blog</span></div>
 </div>
 </div>
@@ -447,36 +485,36 @@ li strong{color:var(--text)}
 </div>
 
 <!-- SLIDE 8: CROSS-EQUIPO -->
-<div class="slide" data-slide="7">
+<div class="slide slide-alt" data-slide="7">
 <div class="slide-num">08 / 10</div>
 <span class="badge">Conexiones cross-equipo</span>
 <h2>Conexiones con otros equipos</h2>
 <p>Alineamientos necesarios para que las palancas funcionen de forma integrada.</p>
 
-<div class="grid2" style="margin-top:1.25rem">
-<div class="card" style="border-left:3px solid var(--accent)">
-<h3 style="color:var(--accent)">Product Growth</h3>
-<p>Compartirles los pains de primera experiencia. Pedir roadmap de onboarding. Thiago lo recomend&oacute;. Nuevo l&iacute;der (Bruno Gobbis) con nuevas ideas.</p>
+<div class="grid3" style="margin-top:1rem">
+<div class="card" style="border-top:3px solid var(--blue)">
+<h3 style="color:var(--blue)">Product Growth</h3>
+<p>Compartirles los pains de primera experiencia. Pedir roadmap de onboarding. Nuevo l&iacute;der (Bruno Gobbis).</p>
 <span class="owner-tag">Por conectar</span>
 </div>
-<div class="card" style="border-left:3px solid var(--pink)">
+<div class="card" style="border-top:3px solid var(--pink)">
 <h3 style="color:var(--pink)">Brand</h3>
 <p>Caipi Style / podcast. Ver oportunidad de colaboraci&oacute;n. Ya filma en oficinas TN.</p>
 <span class="owner-tag">Cami Brand / Lucy</span>
 </div>
-<div class="card" style="border-left:3px solid var(--amber)">
-<h3 style="color:var(--amber)">Education</h3>
+<div class="card" style="border-top:3px solid var(--amber)">
+<h3 style="color:#c47f00">Education</h3>
 <p>Retomar Entrenamientos Nube. M&iacute;nimo 1 webinar/quarter.</p>
 <span class="owner-tag">Renzo</span>
 </div>
-<div class="card" style="border-left:3px solid var(--blog)">
-<h3 style="color:var(--blog)">Content Hub</h3>
+<div class="card" style="border-top:3px solid var(--blue)">
+<h3 style="color:var(--blue)">Content Hub</h3>
 <p>Responder mensajes TikTok sobre competidores (Tienda Negocio sobre todo).</p>
 <span class="owner-tag">Content Hub</span>
 </div>
-<div class="card" style="border-left:3px solid var(--green)">
+<div class="card" style="border-top:3px solid var(--green)">
 <h3 style="color:var(--green)">Data</h3>
-<p>Definir targets num&eacute;ricos de KPIs SS en fase de ejecuci&oacute;n. UTMs unificados para atribuci&oacute;n.</p>
+<p>Definir targets num&eacute;ricos de KPIs SS en fase de ejecuci&oacute;n. UTMs unificados.</p>
 <span class="owner-tag">Data</span>
 </div>
 </div>
@@ -485,26 +523,26 @@ li strong{color:var(--text)}
 <!-- SLIDE 9: PRÓXIMOS PASOS -->
 <div class="slide" data-slide="8">
 <div class="slide-num">09 / 10</div>
-<span class="badge" style="border-color:rgba(248,113,113,.3);color:var(--red)">Acci&oacute;n inmediata</span>
+<span class="badge-red badge">Acci&oacute;n inmediata</span>
 <h2>Pr&oacute;ximos pasos inmediatos</h2>
 <p>Acciones para ejecutar esta semana / pr&oacute;ximos d&iacute;as.</p>
 
-<div class="grid2" style="margin-top:1rem">
+<div class="grid2" style="margin-top:.75rem">
 <div>
-<h3 style="color:var(--red);font-size:.8rem;margin-bottom:.6rem">ESTA SEMANA</h3>
+<h3 style="color:var(--red);font-size:.75rem;margin-bottom:.5rem">ESTA SEMANA</h3>
 
 <div class="initiative-card" style="border-left:3px solid var(--red)">
 <div class="init-content">
 <p><strong>Lanzar contenido WA Business AI</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Blogpost + lead magnet + contenido modelo h&iacute;brido</p>
-<div class="init-meta"><span class="pill pill-blog">Blog</span><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Blog</span></div>
+<p style="color:var(--text-secondary);font-size:.68rem">Blogpost + lead magnet + contenido modelo h&iacute;brido</p>
+<div class="init-meta"><span class="pill pill-blue">Blog</span><span class="pill pill-ss">Social Sellers</span><span class="owner-tag">Blog</span></div>
 </div>
 </div>
 
 <div class="initiative-card" style="border-left:3px solid var(--red)">
 <div class="init-content">
 <p><strong>UTMs unificados squad</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Todo bajo mismo par&aacute;metro para trackear impacto combinado</p>
+<p style="color:var(--text-secondary);font-size:.68rem">Todo bajo mismo par&aacute;metro para trackear impacto combinado</p>
 <div class="init-meta"><span class="pill pill-purple">Cross</span><span class="owner-tag">Squad</span></div>
 </div>
 </div>
@@ -512,118 +550,88 @@ li strong{color:var(--text)}
 <div class="initiative-card" style="border-left:3px solid var(--red)">
 <div class="init-content">
 <p><strong>Terminar de alinear owners y timings</strong></p>
-<p style="color:var(--muted);font-size:.7rem">Async con cada equipo</p>
+<p style="color:var(--text-secondary);font-size:.68rem">Async con cada equipo</p>
 <div class="init-meta"><span class="pill pill-purple">Cross</span><span class="owner-tag">Squad</span></div>
 </div>
 </div>
 </div>
 <div>
-<h3 style="color:var(--amber);font-size:.8rem;margin-bottom:.6rem">PR&Oacute;XIMOS D&Iacute;AS</h3>
+<h3 style="color:var(--amber);font-size:.75rem;margin-bottom:.5rem">PR&Oacute;XIMOS D&Iacute;AS</h3>
 
 <div class="initiative-card" style="border-left:3px solid var(--amber)">
 <div class="init-content">
 <p><strong>Hablar con Lucy/Cami Brand sobre Caipi Style</strong></p>
-<div class="init-meta"><span class="pill pill-afil">Afiliados</span><span class="owner-tag">Afiliados</span></div>
+<div class="init-meta"><span class="pill pill-purple">Afiliados</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card" style="border-left:3px solid var(--amber)">
 <div class="init-content">
 <p><strong>Armar formulario de postulaci&oacute;n piloto Shark Tank</strong></p>
-<div class="init-meta"><span class="pill pill-afil">Afiliados</span><span class="owner-tag">Afiliados</span></div>
+<div class="init-meta"><span class="pill pill-purple">Afiliados</span><span class="owner-tag">Afiliados</span></div>
 </div>
 </div>
 
 <div class="initiative-card" style="border-left:3px solid var(--amber)">
 <div class="init-content">
 <p><strong>Conectar con Product Growth (roadmap onboarding)</strong></p>
-<div class="init-meta"><span class="pill pill-purple">Cross</span><span class="owner-tag">Squad</span></div>
+<div class="init-meta"><span class="pill pill-blue">Cross</span><span class="owner-tag">Squad</span></div>
 </div>
 </div>
 
 <div class="initiative-card" style="border-left:3px solid var(--amber)">
 <div class="init-content">
 <p><strong>Alinear estrategia de nurturing por dolor</strong></p>
-<div class="init-meta"><span class="pill pill-nurt">Nurturing</span><span class="owner-tag">Nurturing</span></div>
+<div class="init-meta"><span class="pill pill-teal">Nurturing</span><span class="owner-tag">Nurturing</span></div>
 </div>
 </div>
 
 <div class="initiative-card" style="border-left:3px solid var(--amber)">
 <div class="init-content">
-<p><strong>Preparar estatus para reuni&oacute;n con Frank (bisemanal)</strong></p>
-<div class="init-meta"><span class="pill pill-purple">Cross</span><span class="owner-tag">Squad</span></div>
+<p><strong>Preparar estatus para reuni&oacute;n con Frank</strong></p>
+<div class="init-meta"><span class="pill pill-blue">Cross</span><span class="owner-tag">Squad</span></div>
 </div>
 </div>
 </div>
 </div>
 </div>
 
-<!-- SLIDE 10: RESUMEN PRIORIDADES -->
-<div class="slide" data-slide="9">
+<!-- SLIDE 10: RESUMEN -->
+<div class="slide slide-alt" data-slide="9">
 <div class="slide-num">10 / 10</div>
 <span class="badge">Resumen</span>
 <h2>Matriz de prioridades por palanca</h2>
 <p>Vista consolidada: qu&eacute; hace cada palanca, cu&aacute;ntas iniciativas tiene y qu&eacute; mide.</p>
 
-<div style="margin-top:1rem">
-<table class="mini-table" style="font-size:.72rem">
+<div style="margin-top:.75rem">
+<table class="mini-table" style="font-size:.7rem">
 <thead>
-<tr>
-<th style="width:110px">Palanca</th>
-<th style="width:40px">Init.</th>
-<th>Foco principal</th>
-<th style="width:100px">Owner lead</th>
-<th style="width:130px">KPIs clave</th>
-</tr>
+<tr><th style="width:105px">Palanca</th><th style="width:35px">Init.</th><th>Foco principal</th><th style="width:90px">Owner lead</th><th style="width:125px">KPIs clave</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><span style="color:var(--perf);font-weight:700">Performance</span></td>
-<td style="font-weight:700">5</td>
-<td>Demand Gen, est&aacute;ticos competidores, reposicionar ads SS hacia dolores</td>
-<td>Perf</td>
-<td>Impressiones, CTR, Trials</td>
-</tr>
-<tr>
-<td><span style="color:var(--blog);font-weight:700">Blog / Tools</span></td>
-<td style="font-weight:700">4</td>
-<td>Paquete WA + Business AI, lead magnets, reframear ecosistema</td>
-<td>Blog</td>
-<td>Tr&aacute;fico, Descargas, Trials org&aacute;nicos</td>
-</tr>
-<tr>
-<td><span style="color:var(--afil);font-weight:700">Afiliados</span></td>
-<td style="font-weight:700">8</td>
-<td>2 Bets + bonos migradores + webinars, comparativas YT, landings unbranded</td>
-<td>Afiliados</td>
-<td>NPs v&iacute;a afiliados, Leads challenges</td>
-</tr>
-<tr>
-<td><span style="color:var(--nurt);font-weight:700">Nurturing</span></td>
-<td style="font-weight:700">4</td>
-<td>Secuencias por dolor SS, secuencias migradores, reactivaci&oacute;n trials</td>
-<td>Nurturing</td>
-<td>Reactivaci&oacute;n trials, CVR trial&rarr;pago</td>
-</tr>
+<tr><td><strong class="text-orange">Performance</strong></td><td style="font-weight:700">5</td><td>Demand Gen, est&aacute;ticos competidores, reposicionar ads SS</td><td>Perf</td><td>Impressiones, CTR, Trials</td></tr>
+<tr><td><strong class="text-blue">Blog / Tools</strong></td><td style="font-weight:700">4</td><td>Paquete WA + Business AI, lead magnets, reframear ecosistema</td><td>Blog</td><td>Tr&aacute;fico, Descargas, Trials</td></tr>
+<tr><td><strong class="text-purple">Afiliados</strong></td><td style="font-weight:700">8</td><td>2 Bets + bonos migradores + webinars, comparativas, landings</td><td>Afiliados</td><td>NPs afiliados, Leads challenges</td></tr>
+<tr><td><strong class="text-teal">Nurturing</strong></td><td style="font-weight:700">4</td><td>Secuencias por dolor SS, migradores, reactivaci&oacute;n trials</td><td>Nurturing</td><td>Reactivaci&oacute;n, CVR trial&rarr;pago</td></tr>
 </tbody>
 </table>
 </div>
 
-<div class="grid2" style="margin-top:1.5rem">
+<div class="grid2" style="margin-top:1.25rem">
 <div class="card" style="border-left:3px solid var(--amber);text-align:center">
-<h3 style="color:var(--amber)">ICP1 &mdash; Merchant Sellers</h3>
-<div class="stat-sm" style="color:var(--green);margin:.4rem 0">631+ NPs</div>
-<p style="font-size:.75rem">Meta H1 2026. +20% ET/Shopify, +10% WC/TN vs. H2 2025.</p>
+<h3 style="color:#c47f00">ICP1 &mdash; Merchant Sellers</h3>
+<div class="stat-sm text-green" style="margin:.3rem 0">631+ NPs</div>
+<p style="font-size:.73rem">Meta H1 2026. +20% ET/Shopify, +10% WC/TN vs. H2 2025.</p>
 </div>
 <div class="card" style="border-left:3px solid var(--pink);text-align:center">
 <h3 style="color:var(--pink)">ICP2 &mdash; Social Sellers</h3>
-<div class="stat-sm" style="color:var(--pink);margin:.4rem 0">Baselines definidas</div>
-<p style="font-size:.75rem">CVR trial&rarr;pago 8.1% &middot; CVR pago&rarr;venta 12.2% &middot; Targets con Data.</p>
+<div class="stat-sm text-pink" style="margin:.3rem 0">Baselines definidas</div>
+<p style="font-size:.73rem">CVR trial&rarr;pago 8.1% &middot; CVR pago&rarr;venta 12.2% &middot; Targets con Data.</p>
 </div>
 </div>
 
-<div class="card" style="margin-top:1rem;border-left:3px solid var(--accent);text-align:center">
-<p style="margin:0;font-size:.85rem"><strong style="color:var(--accent)">One team.</strong> UTMs unificados. Reuniones bisemanales con Frank. Discovery continuo en paralelo.</p>
+<div class="card" style="margin-top:.75rem;text-align:center;background:var(--blue-light);border:1px solid rgba(44,44,255,.12)">
+<p style="margin:0;font-size:.82rem"><strong class="text-blue">One team.</strong> <span style="color:var(--text-secondary)">UTMs unificados. Reuniones bisemanales con Frank. Discovery continuo en paralelo.</span></p>
 </div>
 </div>
 
